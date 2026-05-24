@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparative 3D Genome Architecture in Vertebrates — Li et al. 2022</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ─── CSS Variables (Minimal / Swiss International) ─── */
+:root {
+  --bg:      #ffffff;
+  --bg-warm: #f8f9fb;
+  --card-bg: #ffffff;
+  --border:  #e2e6ea;
+  --primary: #1a1a2e;
+  --accent:  #e63946;
+  --gold:    #f4a261;
+  --dark:    #1a1a2e;
+  --muted:   #6c757d;
+
+  /* Alias for inline-style compatibility */
+  --crimson: #e63946;
+
+  /* Result accent colors */
+  --r1: #e63946; --r2: #2196f3; --r3: #4caf50;
+  --r4: #ff9800; --r5: #9c27b0; --r6: #009688;
+
+  /* Old variable names used in inline styles */
+  --r1-color: var(--r1);
+  --r2-color: var(--r2);
+  --r3-color: var(--r3);
+  --r4-color: var(--r4);
+  --r5-color: var(--r5);
+  --r6-color: var(--r6);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+  color: var(--dark);
+  line-height: 1.65;
+}
+
+/* ─── Language Switch ─── */
+.lang-switch {
+  position: fixed;
+  top: 16px; right: 24px;
+  z-index: 1000;
+  display: flex;
+  background: #ffffff;
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.lang-btn {
+  border: none; background: transparent;
+  padding: 8px 18px;
+  font-size: 14px; font-weight: 700;
+  font-family: 'Nunito Sans', sans-serif;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+.lang-btn:hover { color: var(--accent); background: var(--bg-warm); }
+.lang-btn.active { background: var(--primary); color: white; }
+
+/* ─── Header ─── */
+.header {
+  background: #ffffff;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+  border-left: 6px solid var(--accent);
+  position: relative;
+}
+.header-deco {
+  display: none;
+}
+.header-inner {
+  padding: 36px 48px 32px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+.journal-tag {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 0;
+  margin-bottom: 14px;
+}
+.header h1 {
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+  font-size: clamp(24px, 2.8vw, 48px);
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+  margin-bottom: 14px;
+  max-width: 900px;
+}
+.header-authors {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.header-meta {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+.header-meta a { color: var(--accent); text-decoration: none; }
+.header-meta a:hover { text-decoration: underline; }
+
+/* ─── Main Grid ─── */
+.poster { max-width: 1800px; margin: 0 auto; }
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px;
+  padding: 28px 36px;
+}
+
+/* ─── Grid Positions ─── */
+.background    { grid-column: 1; grid-row: 1; }
+.study-design  { grid-column: 2 / 4; grid-row: 1; }
+.methods       { grid-column: 1; grid-row: 2; }
+.result-1      { grid-column: 2; grid-row: 2; }
+.result-2      { grid-column: 3; grid-row: 2; }
+.conclusions   { grid-column: 1; grid-row: 3; }
+.result-3      { grid-column: 2; grid-row: 3; }
+.result-4      { grid-column: 3; grid-row: 3; }
+.result-5      { grid-column: 2; grid-row: 4; }
+.result-6      { grid-column: 3; grid-row: 4; }
+
+/* ─── Section Cards ─── */
+.section {
+  background: var(--card-bg);
+  border-radius: 2px;
+  padding: 24px;
+  position: relative;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--primary);
+  box-shadow: none;
+}
+.section-title {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: block;
+}
+.section p, .section li {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--dark);
+}
+.section ul { padding-left: 18px; }
+.section li { margin-bottom: 5px; }
+
+/* ─── Result Cards ─── */
+.result-1 { border-top-color: var(--r1); }
+.result-2 { border-top-color: var(--r2); }
+.result-3 { border-top-color: var(--r3); }
+.result-4 { border-top-color: var(--r4); }
+.result-5 { border-top-color: var(--r5); }
+.result-6 { border-top-color: var(--r6); }
+
+.result-number {
+  position: absolute;
+  top: -14px; left: 18px;
+  width: 32px; height: 32px;
+  border-radius: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 16px; font-weight: 800;
+  color: white;
+  z-index: 2;
+}
+.result-1 .result-number { background: var(--r1); }
+.result-2 .result-number { background: var(--r2); }
+.result-3 .result-number { background: var(--r3); }
+.result-4 .result-number { background: var(--r4); }
+.result-5 .result-number { background: var(--r5); }
+.result-6 .result-number { background: var(--r6); }
+
+/* ─── Finding Card ─── */
+.finding-card {
+  background: var(--bg-warm);
+  border-radius: 0;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border-left: 3px solid var(--accent);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dark);
+  position: relative;
+}
+.finding-card p { padding-left: 0; }
+
+/* ─── Stat Row ─── */
+.stat-row {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  margin: 12px 0;
+}
+.stat-box {
+  flex: 1; min-width: 90px;
+  background: #ffffff;
+  border-radius: 0;
+  padding: 10px 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+}
+.stat-box .number {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 32px; font-weight: 800;
+  color: var(--accent); display: block;
+}
+.stat-box .label {
+  font-size: 11px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1px;
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+/* ─── Cladogram ─── */
+.cladogram {
+  padding: 14px;
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  margin: 10px 0;
+  font-size: 12px;
+}
+.cladogram-title {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12px; font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.clade-group {
+  border-left: 2px solid var(--muted);
+  margin-left: 14px;
+  padding-left: 14px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+.clade-label {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 12px;
+  margin-bottom: 4px;
+  font-family: 'Nunito Sans', sans-serif;
+}
+.clade-species {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  margin: 4px 0;
+}
+.species-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--card-bg);
+  border-radius: 0;
+  padding: 2px 8px;
+  font-size: 11px; font-weight: 600;
+  border: 1px solid var(--border);
+  color: var(--dark);
+}
+.sp-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.outgroup-tag {
+  background: #fff8f0;
+  border-color: var(--gold);
+  color: var(--muted);
+}
+
+/* ─── Study Design Table ─── */
+.design-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.design-table th {
+  background: var(--primary);
+  color: white;
+  padding: 7px 10px;
+  text-align: left;
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.design-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--dark);
+  vertical-align: top;
+}
+.design-table tr:nth-child(even) td {
+  background: var(--bg-warm);
+}
+.design-table tr:last-child td { border-bottom: none; }
+
+/* ─── Pipeline ─── */
+.pipeline {
+  display: flex; flex-direction: column;
+  gap: 0; margin: 10px 0;
+}
+.pipeline-stage {
+  padding: 12px 14px;
+  border-radius: 0;
+}
+.stage-exp {
+  background: var(--primary);
+  color: white;
+}
+.stage-proc {
+  background: var(--bg-warm);
+  border: 1px solid var(--border);
+  margin-top: 2px;
+}
+.stage-analysis {
+  background: #fff;
+  border: 1px solid var(--primary);
+  margin-top: 2px;
+}
+.stage-label {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+.stage-exp .stage-label { color: rgba(255,255,255,0.65); }
+.stage-proc .stage-label { color: var(--muted); }
+.stage-analysis .stage-label { color: var(--primary); }
+.stage-title {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 15px; font-weight: 700;
+  margin-bottom: 3px;
+}
+.stage-exp .stage-title { color: white; }
+.stage-proc .stage-title { color: var(--dark); }
+.stage-analysis .stage-title { color: var(--primary); }
+.stage-detail {
+  font-size: 11.5px; line-height: 1.5;
+}
+.stage-exp .stage-detail { color: rgba(255,255,255,0.8); }
+.stage-proc .stage-detail { color: var(--muted); }
+.stage-tools {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  margin-top: 6px;
+}
+.tool-tag {
+  display: inline-block;
+  font-size: 10px; font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 0;
+  letter-spacing: 0.3px;
+}
+.stage-exp .tool-tag {
+  background: rgba(255,255,255,0.15); color: #fff;
+}
+.stage-proc .tool-tag {
+  background: var(--primary); color: #fff;
+}
+.pipeline-connector {
+  display: flex; justify-content: center;
+  padding: 3px 0;
+}
+.conn-line {
+  width: 2px; height: 12px;
+  background: var(--primary);
+  position: relative;
+}
+.conn-line::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: -3.5px;
+  border-left: 4.5px solid transparent;
+  border-right: 4.5px solid transparent;
+  border-top: 5px solid var(--primary);
+}
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.analysis-card {
+  background: var(--bg-warm);
+  border-radius: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--gold);
+}
+.analysis-card .ac-name {
+  font-size: 12px; font-weight: 700;
+  color: var(--primary);
+  font-family: 'Nunito Sans', sans-serif;
+  margin-bottom: 2px;
+}
+.analysis-card .ac-tools {
+  font-size: 10.5px; color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ─── Conclusions ─── */
+.conclusions {
+  background: var(--primary);
+  border: none;
+  border-radius: 0;
+  border-top: none;
+}
+.conclusions .section-title {
+  color: #ffffff;
+  border-bottom-color: rgba(255,255,255,0.15);
+}
+.concl-item {
+  display: flex; align-items: flex-start;
+  gap: 10px; margin-bottom: 10px;
+  padding: 10px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 0;
+  border-left: 3px solid var(--accent);
+}
+.concl-num {
+  font-family: 'Nunito Sans', sans-serif;
+  font-size: 26px; font-weight: 800;
+  color: var(--accent); flex-shrink: 0;
+  width: 28px; text-align: center;
+  line-height: 1;
+}
+.concl-text {
+  font-size: 13px; line-height: 1.6;
+  color: rgba(255,255,255,0.92);
+}
+
+/* ─── Figure Collapse ─── */
+details.fig-collapse {
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  overflow: hidden;
+}
+details.fig-collapse summary {
+  background: var(--bg-warm);
+  padding: 9px 12px;
+  font-weight: 700; font-size: 13px;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  list-style: none;
+  color: var(--primary);
+  user-select: none;
+}
+details.fig-collapse summary::-webkit-details-marker { display: none; }
+details.fig-collapse summary::before {
+  content: '\25B8';
+  font-size: 14px;
+  color: var(--accent);
+  transition: transform 0.2s;
+  display: inline-block;
+}
+details.fig-collapse[open] summary::before { transform: rotate(90deg); }
+.fig-image-container {
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: var(--bg-warm);
+}
+.fig-image-container img {
+  max-width: 100%; height: auto;
+  display: block; margin: 0 auto;
+  cursor: zoom-in;
+  transition: opacity 0.2s;
+}
+.fig-image-container img:hover { opacity: 0.88; }
+.fig-caption {
+  font-size: 11.5px; color: var(--muted);
+  padding: 8px 10px;
+  background: var(--bg-warm);
+  text-align: left; line-height: 1.5;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Lightbox ─── */
+.lightbox-overlay {
+  display: none; position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.90);
+  z-index: 9999;
+  justify-content: center; align-items: center;
+  cursor: zoom-out;
+}
+.lightbox-overlay.active { display: flex; }
+.lightbox-overlay img {
+  max-width: 92%; max-height: 92%;
+  object-fit: contain; border-radius: 0;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+}
+
+/* ─── Footer ─── */
+.footer-outer {
+  background: var(--primary);
+  border-top: 3px solid var(--accent);
+}
+.footer {
+  background: var(--primary);
+  padding: 24px 36px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 32px;
+  color: rgba(255,255,255,0.75);
+  font-size: 12.5px;
+  line-height: 1.6;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+.footer strong {
+  color: #ffffff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 800;
+}
+.footer a { color: var(--gold); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ─── Print ─── */
+@media print {
+  body { background: white; }
+  .lang-switch { display: none; }
+  .poster { box-shadow: none; max-width: 100%; }
+  details.fig-collapse[open] { break-inside: avoid; }
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+</style>
+</head>
+<body>
+
+<!-- Language Switch -->
+<div class="lang-switch">
+  <button class="lang-btn active" data-target="en">EN</button>
+  <button class="lang-btn" data-target="zh">中文</button>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightbox">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-deco"></div>
+  <div class="header-inner">
+    <div class="journal-tag">BMC Biology · 2022 · Volume 20</div>
+    <h1>Comparative 3D Genome Architecture in Vertebrates</h1>
+    <p class="header-authors">
+      Diyan Li*, Mengnan He*, Qianzi Tang*, Shilin Tian*, Jiaman Zhang*, Yan Li, Danyang Wang, Long Jin, Chunyou Ning, Wei Zhu, Silu Hu, Keren Long, Jideng Ma, Jing Liu, Zhihua Zhang &amp; Mingzhou Li
+    </p>
+    <p class="header-meta">
+      <em>BMC Biology</em> (2022) 20:99 &nbsp;|&nbsp;
+      DOI: <a href="https://doi.org/10.1186/s12915-022-01301-7" target="_blank">10.1186/s12915-022-01301-7</a> &nbsp;|&nbsp;
+      Sichuan Agricultural University &amp; Chinese Academy of Sciences
+    </p>
+  </div>
+</div>
+
+<!-- Main Poster Grid -->
+<div class="poster">
+<div class="content">
+
+  <!-- ═══ BACKGROUND ═══ -->
+  <div class="section background">
+    <span class="section-title">
+      <span data-lang="en">Background</span>
+      <span data-lang="zh">研究背景</span>
+    </span>
+
+    <p data-lang="en">
+      The three-dimensional (3D) architecture of the eukaryotic genome is highly ordered and hierarchical, closely linked to transcriptional regulation and gene expression. At the top of this hierarchy, chromosomes occupy discrete <strong>chromosome territories (CTs)</strong> in the nucleus. Below that, chromatin is separated into <strong>A/B compartments</strong> (euchromatin/heterochromatin), further organized into <strong>topologically associating domains (TADs)</strong>, and ultimately into <strong>chromatin loops</strong>.
+    </p>
+    <p data-lang="zh">
+      真核生物基因组的三维（3D）结构高度有序且层次分明，与转录调控和基因表达密切相关。在层级顶端，染色体在细胞核中占据离散的<strong>染色体领域（CT）</strong>；其下，染色质被分为<strong>A/B区室</strong>（常染色质/异染色质）；进一步组织成<strong>拓扑关联域（TAD）</strong>；最终形成<strong>染色质环</strong>。
+    </p>
+
+    <p data-lang="en" style="margin-top:10px;">
+      While the conservation of TADs across cell types is well-established, the principles governing 3D genome evolution <em>across major vertebrate lineages</em> remain largely undefined. Previous studies have been limited to closely related species or focused on single organizational levels.
+    </p>
+    <p data-lang="zh" style="margin-top:10px;">
+      尽管TAD在细胞类型间的保守性已得到充分证实，但在<em>脊椎动物主要谱系间</em>调控3D基因组进化的原则仍不清晰。以往研究主要局限于亲缘关系相近的物种，或仅聚焦于单一组织层级。
+    </p>
+
+    <div class="finding-card" style="margin-top:14px; border-left-color: var(--crimson);">
+      <p data-lang="en">This study performs the first comprehensive comparison of 3D genomes across <strong>12 vertebrate species</strong> — including fish, chicken, and 10 mammals — using high-resolution Hi-C data from fibroblast cells to uncover evolutionary principles of genome architecture.</p>
+      <p data-lang="zh">本研究首次对<strong>12个脊椎动物物种</strong>（包括鱼类、鸡和10种哺乳动物）的3D基因组进行综合比较，使用成纤维细胞的高分辨率Hi-C数据，揭示基因组架构的进化原则。</p>
+    </div>
+
+    <p data-lang="en" style="margin-top:10px; font-size:13px; color:var(--muted);">
+      <strong>Keywords:</strong> Chromatin architecture · Gene expression · Evolution · Vertebrates · Hi-C · TAD · A/B Compartments · Transposable elements
+    </p>
+    <p data-lang="zh" style="margin-top:10px; font-size:13px; color:var(--muted);">
+      <strong>关键词：</strong>染色质架构 · 基因表达 · 进化 · 脊椎动物 · Hi-C · TAD · A/B区室 · 转座元件
+    </p>
+  </div>
+
+  <!-- ═══ STUDY DESIGN ═══ -->
+  <div class="section study-design">
+    <span class="section-title">
+      <span data-lang="en">Study Design</span>
+      <span data-lang="zh">实验设计</span>
+    </span>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <span class="number">12</span>
+        <span class="label" data-lang="en">Species</span>
+        <span class="label" data-lang="zh">物种</span>
+      </div>
+      <div class="stat-box">
+        <span class="number">31</span>
+        <span class="label" data-lang="en">Hi-C Libraries</span>
+        <span class="label" data-lang="zh">Hi-C文库</span>
+      </div>
+      <div class="stat-box">
+        <span class="number">5.75B</span>
+        <span class="label" data-lang="en">Total Contacts</span>
+        <span class="label" data-lang="zh">总接触数</span>
+      </div>
+      <div class="stat-box">
+        <span class="number">~230M</span>
+        <span class="label" data-lang="en">Avg per Library</span>
+        <span class="label" data-lang="zh">平均每库</span>
+      </div>
+      <div class="stat-box">
+        <span class="number">20 kb</span>
+        <span class="label" data-lang="en">Resolution</span>
+        <span class="label" data-lang="zh">分辨率</span>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:10px;">
+      <div>
+        <table class="design-table">
+          <tr><th colspan="2" data-lang="en">Experimental Parameters</th><th colspan="2" data-lang="zh">实验参数</th></tr>
+          <tr>
+            <td data-lang="en"><strong>Sample Type</strong></td>
+            <td data-lang="en">Fibroblast cell lines &amp; primary cells</td>
+            <td data-lang="zh"><strong>样本类型</strong></td>
+            <td data-lang="zh">成纤维细胞系及原代细胞</td>
+          </tr>
+          <tr>
+            <td data-lang="en"><strong>Replicates</strong></td>
+            <td data-lang="en">1–5 per species (13 primary + 12 commercial)</td>
+            <td data-lang="zh"><strong>重复数</strong></td>
+            <td data-lang="zh">每物种1–5个（13原代+12商业）</td>
+          </tr>
+          <tr>
+            <td data-lang="en"><strong>Technology</strong></td>
+            <td data-lang="en">Dilution Hi-C + RNA-seq</td>
+            <td data-lang="zh"><strong>技术</strong></td>
+            <td data-lang="zh">稀释Hi-C + RNA-seq</td>
+          </tr>
+          <tr>
+            <td data-lang="en"><strong>Platform</strong></td>
+            <td data-lang="en">Illumina HiSeq X Ten (150 bp PE)</td>
+            <td data-lang="zh"><strong>平台</strong></td>
+            <td data-lang="zh">Illumina HiSeq X Ten（150 bp双端）</td>
+          </tr>
+          <tr>
+            <td data-lang="en"><strong>Restriction enzyme</strong></td>
+            <td data-lang="en">HindIII</td>
+            <td data-lang="zh"><strong>限制性内切酶</strong></td>
+            <td data-lang="zh">HindIII</td>
+          </tr>
+          <tr>
+            <td data-lang="en"><strong>Contact maps</strong></td>
+            <td data-lang="en">20 kb, 100 kb, 500 kb, 1 Mb resolutions</td>
+            <td data-lang="zh"><strong>接触图谱</strong></td>
+            <td data-lang="zh">20 kb、100 kb、500 kb、1 Mb分辨率</td>
+          </tr>
+        </table>
+      </div>
+
+      <div>
+        <!-- Cladogram for 12 vertebrates -->
+        <div class="cladogram">
+          <div class="cladogram-title" data-lang="en">Phylogenetic Tree — 12 Vertebrates</div>
+          <div class="cladogram-title" data-lang="zh">系统发育树 — 12种脊椎动物</div>
+
+          <!-- Outgroup: Fish -->
+          <div style="margin-bottom:6px;">
+            <span class="species-tag outgroup-tag">
+              <span class="sp-dot" style="background:#e09c4b;"></span>
+              <span data-lang="en">Zebrafish</span><span data-lang="zh">斑马鱼</span>
+            </span>
+            <span style="font-size:10px; color:var(--muted); margin-left:6px;" data-lang="en">distant outgroup (Actinopterygii)</span>
+            <span style="font-size:10px; color:var(--muted); margin-left:6px;" data-lang="zh">远外群（辐鳍鱼纲）</span>
+          </div>
+
+          <!-- Outgroup: Chicken -->
+          <div style="margin-bottom:8px;">
+            <span class="species-tag outgroup-tag">
+              <span class="sp-dot" style="background:#c9a84c;"></span>
+              <span data-lang="en">Chicken</span><span data-lang="zh">鸡</span>
+            </span>
+            <span style="font-size:10px; color:var(--muted); margin-left:6px;" data-lang="en">close outgroup (Aves)</span>
+            <span style="font-size:10px; color:var(--muted); margin-left:6px;" data-lang="zh">近外群（鸟纲）</span>
+          </div>
+
+          <!-- Mammals -->
+          <div class="clade-group" style="border-left-color: var(--crimson);">
+            <div class="clade-label" data-lang="en">Mammalia</div>
+            <div class="clade-label" data-lang="zh">哺乳纲</div>
+
+            <!-- Euarchontoglires -->
+            <div class="clade-group" style="border-left-color: #1a4a6b;">
+              <div class="clade-label" data-lang="en">Euarchontoglires</div>
+              <div class="clade-label" data-lang="zh">真兽总目</div>
+              <div class="clade-species">
+                <span class="species-tag"><span class="sp-dot" style="background:#1a4a6b;"></span><span data-lang="en">Human</span><span data-lang="zh">人</span></span>
+                <span class="species-tag"><span class="sp-dot" style="background:#1a4a6b;"></span><span data-lang="en">Rhesus</span><span data-lang="zh">猕猴</span></span>
+                <span class="species-tag"><span class="sp-dot" style="background:#2e6b3e;"></span><span data-lang="en">Mouse</span><span data-lang="zh">小鼠</span></span>
+                <span class="species-tag"><span class="sp-dot" style="background:#2e6b3e;"></span><span data-lang="en">Rat</span><span data-lang="zh">大鼠</span></span>
+                <span class="species-tag"><span class="sp-dot" style="background:#2e6b3e;"></span><span data-lang="en">Rabbit</span><span data-lang="zh">兔</span></span>
+              </div>
+            </div>
+
+            <!-- Laurasiatheria -->
+            <div class="clade-group" style="border-left-color: #6b3a1a;">
+              <div class="clade-label" data-lang="en">Laurasiatheria</div>
+              <div class="clade-label" data-lang="zh">劳亚兽总目</div>
+              <div class="clade-species">
+                <span class="species-tag"><span class="sp-dot" style="background:#6b3a1a;"></span><span data-lang="en">Pig</span><span data-lang="zh">猪</span></span>
+                <span class="species-tag"><span class="sp-dot" style="background:#6b3a1a;"></span><span data-lang="en">Cow</span><span data-lang="zh">牛</span></span>
+                <span class="species-tag"><span class="sp-dot" style="background:#6b3a1a;"></span><span data-lang="en">Sheep</span><span data-lang="zh">羊</span></span>
+                <span class="species-tag"><span class="sp-dot" style="background:#4a1a6b;"></span><span data-lang="en">Cat</span><span data-lang="zh">猫</span></span>
+                <span class="species-tag"><span class="sp-dot" style="background:#4a1a6b;"></span><span data-lang="en">Dog</span><span data-lang="zh">狗</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ METHODS ═══ -->
+  <div class="section methods">
+    <span class="section-title">
+      <span data-lang="en">Methods</span>
+      <span data-lang="zh">研究方法</span>
+    </span>
+
+    <div class="pipeline">
+      <!-- Stage 1: Experiment -->
+      <div class="pipeline-stage stage-exp">
+        <div class="stage-label" data-lang="en">Stage 1 — Experiment</div>
+        <div class="stage-label" data-lang="zh">阶段1 — 实验</div>
+        <div class="stage-title" data-lang="en">Dilution Hi-C Protocol</div>
+        <div class="stage-title" data-lang="zh">稀释Hi-C实验流程</div>
+        <div class="stage-detail" data-lang="en">
+          25 fibroblast lines (11 species) &#x2192; 2% Formaldehyde crosslinking &#x2192; HindIII digestion &#x2192; Biotin fill-in &amp; ligation &#x2192; Streptavidin pull-down &#x2192; Illumina HiSeq X Ten (150 bp PE)
+        </div>
+        <div class="stage-detail" data-lang="zh">
+          25株成纤维细胞系（11种物种）&#x2192; 2%甲醛交联 &#x2192; HindIII酶切 &#x2192; 生物素末端填充&连接 &#x2192; 链霉亲和素富集 &#x2192; Illumina HiSeq X Ten（150 bp双端）
+        </div>
+        <div class="stage-tools">
+          <span class="tool-tag" data-lang="en">HindIII</span>
+          <span class="tool-tag" data-lang="en">Novogene</span>
+          <span class="tool-tag" data-lang="en">Illumina HiSeq X Ten</span>
+          <span class="tool-tag" data-lang="zh">HindIII</span>
+          <span class="tool-tag" data-lang="zh">诺禾致源</span>
+          <span class="tool-tag" data-lang="zh">Illumina HiSeq X Ten</span>
+        </div>
+      </div>
+
+      <div class="pipeline-connector"><div class="conn-line"></div></div>
+
+      <!-- Stage 2: Data Processing -->
+      <div class="pipeline-stage stage-proc">
+        <div class="stage-label" data-lang="en">Stage 2 — Data Processing</div>
+        <div class="stage-label" data-lang="zh">阶段2 — 数据处理</div>
+        <div class="stage-title" data-lang="en">QC &#x2192; Mapping &#x2192; Normalization</div>
+        <div class="stage-title" data-lang="zh">质控 &#x2192; 比对 &#x2192; 标准化</div>
+        <div class="stage-detail" data-lang="en">
+          4.82 Tb raw data &#x2192; Quality filtering (Q20≥95%, Q30≥90%) &#x2192; Iterative mapping to 12 reference genomes &#x2192; ICE normalization &#x2192; 31 contact maps at 20 kb resolution (SCC &gt; 0.905)
+        </div>
+        <div class="stage-detail" data-lang="zh">
+          4.82 Tb原始数据 &#x2192; 质量过滤（Q20≥95%，Q30≥90%）&#x2192; 迭代比对到12个参考基因组 &#x2192; ICE标准化 &#x2192; 20 kb分辨率的31张接触图谱（SCC &gt; 0.905）
+        </div>
+        <div class="stage-tools">
+          <span class="tool-tag">Bowtie2</span>
+          <span class="tool-tag">Hiclib</span>
+          <span class="tool-tag">ICE</span>
+          <span class="tool-tag">HiCRep</span>
+          <span class="tool-tag">Quantile norm.</span>
+        </div>
+      </div>
+
+      <div class="pipeline-connector"><div class="conn-line"></div></div>
+
+      <!-- Stage 3: Analysis -->
+      <div class="pipeline-stage stage-analysis">
+        <div class="stage-label" data-lang="en">Stage 3 — Multi-dimensional Analysis</div>
+        <div class="stage-label" data-lang="zh">阶段3 — 多维分析</div>
+        <div class="analysis-grid">
+          <div class="analysis-card" style="border-left-color: var(--r1-color);">
+            <div class="ac-name" data-lang="en">CT Modeling</div>
+            <div class="ac-name" data-lang="zh">CT建模</div>
+            <div class="ac-tools" data-lang="en">miniMDS, PyMOL, Meshlab</div>
+            <div class="ac-tools" data-lang="zh">miniMDS, PyMOL, Meshlab</div>
+          </div>
+          <div class="analysis-card" style="border-left-color: var(--r2-color);">
+            <div class="ac-name" data-lang="en">Inter-chrom BINs</div>
+            <div class="ac-name" data-lang="zh">染色体间BIN网络</div>
+            <div class="ac-tools" data-lang="en">Cytoscape, custom network analysis</div>
+            <div class="ac-tools" data-lang="zh">Cytoscape，自定义网络分析</div>
+          </div>
+          <div class="analysis-card" style="border-left-color: var(--r3-color);">
+            <div class="ac-name" data-lang="en">A/B Compartments</div>
+            <div class="ac-name" data-lang="zh">A/B区室</div>
+            <div class="ac-tools" data-lang="en">PCA (R), AB index, Phylo-HMGP</div>
+            <div class="ac-tools" data-lang="zh">PCA（R），AB指数，Phylo-HMGP</div>
+          </div>
+          <div class="analysis-card" style="border-left-color: var(--r4-color);">
+            <div class="ac-name" data-lang="en">TAD Calling</div>
+            <div class="ac-name" data-lang="zh">TAD识别</div>
+            <div class="ac-tools" data-lang="en">DomainCaller (DI + HMM), CTCF 3DR</div>
+            <div class="ac-tools" data-lang="zh">DomainCaller（DI+HMM），CTCF 3DR</div>
+          </div>
+          <div class="analysis-card" style="border-left-color: var(--r5-color);">
+            <div class="ac-name" data-lang="en">TAD Evolution</div>
+            <div class="ac-name" data-lang="zh">TAD进化</div>
+            <div class="ac-tools" data-lang="en">UCSC LiftOver, CNE enrichment, GO</div>
+            <div class="ac-tools" data-lang="zh">UCSC LiftOver，CNE富集，GO分析</div>
+          </div>
+          <div class="analysis-card" style="border-left-color: var(--r6-color);">
+            <div class="ac-name" data-lang="en">TE Analysis</div>
+            <div class="ac-name" data-lang="zh">转座元件分析</div>
+            <div class="ac-tools" data-lang="en">RepeatMasker, SINE/LINE correlation</div>
+            <div class="ac-tools" data-lang="zh">RepeatMasker，SINE/LINE相关性分析</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESULT 1 ═══ -->
+  <!-- Results section (R1–R6) -->
+  <div class="section result-1">
+    <div class="result-number">1</div>
+    <span class="section-title">
+      <span data-lang="en">Chromosome Length Drives CT Architecture</span>
+      <span data-lang="zh">染色体长度决定CT架构</span>
+    </span>
+
+    <p data-lang="en">
+      Analysis of P(s) curves across 12 vertebrates revealed that species can be classified into three groups: <em>Euarchontoglires</em>, <em>Boreoeutheria</em>, and <em>non-mammals</em>. Mammals show steeper P(s) decay (s<sup>−0.348</sup> to s<sup>−0.441</sup>) versus non-mammals (chicken s<sup>−0.234</sup>, zebrafish s<sup>−0.266</sup>), indicating lower long-range contact frequency in longer chromosomes.
+    </p>
+    <p data-lang="zh">
+      对12种脊椎动物P(s)曲线的分析揭示，物种可分为三组：<em>真兽总目</em>、<em>北方真兽总目</em>和<em>非哺乳动物</em>。哺乳动物P(s)衰减更陡（s<sup>−0.348</sup>至s<sup>−0.441</sup>），非哺乳动物更平缓（鸡s<sup>−0.234</sup>，斑马鱼s<sup>−0.266</sup>），说明染色体越长则远程接触频率越低。
+    </p>
+
+    <div class="finding-card">
+      <p data-lang="en">Chromosome length is negatively correlated with long-range contact frequency (Spearman's r = −0.498, P &lt; 2.2×10<sup>−16</sup>). Longer chromosomes form less stretched, more condensed chromosome territories.</p>
+      <p data-lang="zh">染色体长度与远程接触频率呈负相关（Spearman's r = −0.498，P &lt; 2.2×10<sup>−16</sup>）。较长的染色体形成伸展度较低、更致密的染色体领域。</p>
+    </div>
+
+    <details class="fig-collapse" open>
+      <summary data-lang="en">Figure 1 &#x2014; Chromosome lengths affect chromosomal architecture</summary>
+      <summary data-lang="zh">图1 &#x2014; 染色体长度影响染色体构型</summary>
+      <div class="fig-image-container">
+        <img src="figures/fig1.png" alt="Figure 1">
+        <div class="fig-caption" data-lang="en">
+          <strong>Fig. 1.</strong> Chromosome lengths may affect overall chromosomal architecture across vertebrates. (A) Phylogenetic topology and genome summaries of 12 vertebrates. (B) Hi-C reproducibility (SCC). (C) P(s) curves at 100 kb resolution. (D–G) Correlations between autosome length and P(s) slope, spatial distance, stretchiness, and condensation. (H) 3D chromosome conformations in chicken cells.
+        </div>
+        <div class="fig-caption" data-lang="zh">
+          <strong>图1.</strong> 染色体长度对脊椎动物染色体整体构型的影响。（A）12种脊椎动物的系统发育拓扑关系与基因组概况。（B）Hi-C重复性（SCC）。（C）100 kb分辨率P(s)曲线。（D–G）常染色体长度与P(s)斜率、空间距离、伸展度和致密度的相关性。（H）鸡细胞中染色体的3D构象。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ═══ RESULT 2 ═══ -->
+  <div class="section result-2">
+    <div class="result-number">2</div>
+    <span class="section-title">
+      <span data-lang="en">Genome Size Shapes Inter-chromosomal Interactome</span>
+      <span data-lang="zh">基因组大小塑造染色体间互作组</span>
+    </span>
+
+    <p data-lang="en">
+      Inter-chromosomal contact networks (BINs) reveal that chromosomes with similar lengths preferentially cluster in the nucleus. Non-mammals show significantly higher inter-chromosomal connectivity (CC = 0.25, AD = 15.90) than mammals (CC = 0.06–0.121, AD = 5.03–8.08). Genome size negatively correlates with both clustering coefficient (r = −0.523) and average degree (r = −0.627).
+    </p>
+    <p data-lang="zh">
+      染色体间接触网络（BINs）分析显示，长度相似的染色体在细胞核中优先聚集。非哺乳动物的染色体间连通性显著高于哺乳动物（非哺乳动物CC = 0.25，AD = 15.90；哺乳动物CC = 0.06–0.121，AD = 5.03–8.08）。基因组大小与聚类系数（r = −0.523）和平均度（r = −0.627）均呈负相关。
+    </p>
+
+    <div class="finding-card">
+      <p data-lang="en">Gene-gene inter-chromosomal contact profiles closely mirror the phylogenetic tree (Pearson's r = −0.903, P &lt; 2.2×10<sup>−16</sup>), indicating that evolutionarily close species share a similar spatial framework for gene co-regulation.</p>
+      <p data-lang="zh">基因-基因染色体间接触谱与系统发育树高度吻合（Pearson's r = −0.903，P &lt; 2.2×10<sup>−16</sup>），表明亲缘关系近的物种共享相似的基因共调控空间框架。</p>
+    </div>
+
+    <details class="fig-collapse" open>
+      <summary data-lang="en">Figure 2 &#x2014; Inter-chromosomal interactome across species</summary>
+      <summary data-lang="zh">图2 &#x2014; 跨物种染色体间互作组比较</summary>
+      <div class="fig-image-container">
+        <img src="figures/fig2.png" alt="Figure 2">
+        <div class="fig-caption" data-lang="en">
+          <strong>Fig. 2.</strong> Comparison of the inter-chromosomal interactome across species. (A) Chromosome length variance vs. contact probability. (B,C) Clustering coefficients and average degree among three species groups. (D,E) Genome size correlates with trans network parameters. (F,G) Inter-species similarity of gene-gene interaction frequency vs. divergence time.
+        </div>
+        <div class="fig-caption" data-lang="zh">
+          <strong>图2.</strong> 跨物种染色体间互作组比较。（A）染色体长度差异与接触概率。（B,C）三组物种间的聚类系数和平均度。（D,E）基因组大小与反式网络参数的相关性。（F,G）跨物种基因-基因互作频率相似性与分化时间的关系。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ═══ CONCLUSIONS ═══ -->
+  <div class="section conclusions">
+    <span class="section-title">
+      <span data-lang="en">Conclusions</span>
+      <span data-lang="zh">研究结论</span>
+    </span>
+
+    <div class="concl-item">
+      <div class="concl-num">1</div>
+      <div class="concl-text">
+        <span data-lang="en"><strong>Genome size &amp; chromosome length</strong> are the primary determinants of chromosome territory (CT) organization, governing long-range contact frequency and CT stretchiness/condensation across vertebrate lineages.</span>
+        <span data-lang="zh"><strong>基因组大小和染色体长度</strong>是决定染色体领域（CT）组织的主要因素，决定了脊椎动物谱系间的远程接触频率及CT伸展度/致密度。</span>
+      </div>
+    </div>
+
+    <div class="concl-item">
+      <div class="concl-num">2</div>
+      <div class="concl-text">
+        <span data-lang="en"><strong>A/B compartments and insulation scores</strong> show phylogenetic conservation across mammals, with conserved regions maintaining their chromatin state across both evolutionary time and cell types.</span>
+        <span data-lang="zh"><strong>A/B区室和绝缘分数</strong>在哺乳动物间呈现系统发育保守性，保守区域在进化时间和细胞类型间均能维持其染色质状态。</span>
+      </div>
+    </div>
+
+    <div class="concl-item">
+      <div class="concl-num">3</div>
+      <div class="concl-text">
+        <span data-lang="en"><strong>TAD conservation</strong> is strongly associated with the modularity of gene expression profiles. Co-expressed gene pairs are significantly enriched within intra-TAD regions, indicating TADs as fundamental regulatory units.</span>
+        <span data-lang="zh"><strong>TAD保守性</strong>与基因表达谱的模块化高度相关。共表达基因对显著富集于TAD内部区域，表明TAD是基本调控单元。</span>
+      </div>
+    </div>
+
+    <div class="concl-item">
+      <div class="concl-num">4</div>
+      <div class="concl-text">
+        <span data-lang="en"><strong>Human-specific TAD boundaries</strong> (gained during primate evolution) are enriched for immune system genes, while conserved TAD boundaries are associated with metabolic processes and DNA damage response.</span>
+        <span data-lang="zh"><strong>人类特异性TAD边界</strong>（在灵长类进化中获得）富集免疫系统基因，而保守TAD边界与代谢过程和DNA损伤应答相关。</span>
+      </div>
+    </div>
+
+    <div class="concl-item">
+      <div class="concl-num">5</div>
+      <div class="concl-text">
+        <span data-lang="en"><strong>SINE and LINE transposable elements</strong> contribute to euchromatin and heterochromatin organization, respectively, playing an important role in the evolution of vertebrate genome architecture.</span>
+        <span data-lang="zh"><strong>SINE和LINE转座元件</strong>分别参与常染色质和异染色质的组织，在脊椎动物基因组架构的进化中发挥重要作用。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESULT 3 ═══ -->
+  <div class="section result-3">
+    <div class="result-number">3</div>
+    <span class="section-title">
+      <span data-lang="en">Mammalian A/B Compartments Are Phylogenetically Conserved</span>
+      <span data-lang="zh">哺乳动物A/B区室具有系统发育保守性</span>
+    </span>
+
+    <p data-lang="en">
+      Using <strong>Phylo-HMGP</strong> modeling of 84,974 homologous bins (27.44% of human genome), conserved compartment A (CA: 32.12%), conserved compartment B (CB: 39.21%), and non-conserved (NC: 28.68%) regions were identified. Conserved insulation score states (CHI+CLI) account for ~43% of aligned regions.
+    </p>
+    <p data-lang="zh">
+      利用<strong>Phylo-HMGP</strong>模型对84,974个同源窗口（人类基因组的27.44%）建模，识别出保守A区室（CA：32.12%）、保守B区室（CB：39.21%）和非保守区室（NC：28.68%）。保守绝缘分数状态（CHI+CLI）占比约43%。
+    </p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <span class="number">32%</span>
+        <span class="label" data-lang="en">Conserved A</span>
+        <span class="label" data-lang="zh">保守A区室</span>
+      </div>
+      <div class="stat-box">
+        <span class="number">39%</span>
+        <span class="label" data-lang="en">Conserved B</span>
+        <span class="label" data-lang="zh">保守B区室</span>
+      </div>
+      <div class="stat-box">
+        <span class="number">77–93%</span>
+        <span class="label" data-lang="en">CHI cell-type stability</span>
+        <span class="label" data-lang="zh">CHI跨细胞类型稳定性</span>
+      </div>
+    </div>
+
+    <details class="fig-collapse" open>
+      <summary data-lang="en">Figure 3 &#x2014; Mammalian A/B compartment phylogenies</summary>
+      <summary data-lang="zh">图3 &#x2014; 哺乳动物A/B区室系统发育</summary>
+      <div class="fig-image-container">
+        <img src="figures/fig3.png" alt="Figure 3">
+        <div class="fig-caption" data-lang="en">
+          <strong>Fig. 3.</strong> Mammalian A/B compartment phylogenies. (A,B) Hierarchical clustering trees and divergence-time correlations for AB index and insulation score. (C) Phylo-HMGP classification of 30 states into CA, CB, NC, CHI, CLI, and AI groups. (D) Examples of state distributions. (E) Cross-tissue/cell-type stability of conserved states. (F,G) Relationships between compartment and insulation states.
+        </div>
+        <div class="fig-caption" data-lang="zh">
+          <strong>图3.</strong> 哺乳动物A/B区室系统发育。（A,B）AB指数和绝缘分数的层次聚类树及分化时间相关性。（C）Phylo-HMGP将30个状态分类为CA、CB、NC、CHI、CLI和AI组。（D）状态分布示例。（E）保守状态跨组织/细胞类型的稳定性。（F,G）区室和绝缘状态间的关系。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ═══ RESULT 4 ═══ -->
+  <div class="section result-4">
+    <div class="result-number">4</div>
+    <span class="section-title">
+      <span data-lang="en">TADs Are Conserved Units of Gene Regulation</span>
+      <span data-lang="zh">TAD是基因调控的保守单元</span>
+    </span>
+
+    <p data-lang="en">
+      TAD calling across 12 vertebrates reveals that larger mammalian genomes have more and longer TADs. CTCF convergent motif analysis (3DR values) demonstrates strong evolutionary constraint on TAD boundaries (3DR = 2.51–19.67 for TAD borders). CNEs are enriched within TADs but depleted at boundaries, and intra-TAD co-expression is significantly stronger than inter-TAD.
+    </p>
+    <p data-lang="zh">
+      对12种脊椎动物TAD识别表明，基因组更大的哺乳动物拥有更多、更长的TAD。CTCF汇聚基序分析（3DR值）显示TAD边界具有强烈的进化约束（TAD边界3DR = 2.51–19.67）。CNEs在TAD内富集而在边界耗竭，TAD内共表达显著强于TAD间。
+    </p>
+
+    <div class="finding-card">
+      <p data-lang="en">Co-expressed gene pairs (Pearson's r &gt; 0.9) are significantly enriched within the same TAD compared to inter-TAD pairs, confirming TADs as fundamental modules of transcriptional coordination across vertebrate evolution.</p>
+      <p data-lang="zh">共表达基因对（Pearson's r &gt; 0.9）在同一TAD内显著富集，相比跨TAD配对，证实TAD是脊椎动物进化中转录协调的基本模块。</p>
+    </div>
+
+    <details class="fig-collapse" open>
+      <summary data-lang="en">Figure 4 &#x2014; TADs are conserved units of genome organization</summary>
+      <summary data-lang="zh">图4 &#x2014; TAD是基因组组织的保守单元</summary>
+      <div class="fig-image-container">
+        <img src="figures/fig4.png" alt="Figure 4">
+        <div class="fig-caption" data-lang="en">
+          <strong>Fig. 4.</strong> TADs are conserved units of genome organization. (A–C) Genome size vs. TAD number and size. (D,E) 3DR values (convergent CTCF motif enrichment) across 12 species. (F) CNE distribution in TADs. (G) Intra- vs. inter-TAD conservation of orthologous genes. (H) Co-expressed gene pairs enrichment within TADs.
+        </div>
+        <div class="fig-caption" data-lang="zh">
+          <strong>图4.</strong> TAD是基因组组织的保守单元。（A–C）基因组大小与TAD数量和大小的关系。（D,E）12种物种的3DR值（汇聚CTCF基序富集）。（F）TAD中CNE的分布。（G）直系同源基因的TAD内vs. TAD间保守性。（H）TAD内共表达基因对的富集。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ═══ RESULT 5 ═══ -->
+  <div class="section result-5">
+    <div class="result-number">5</div>
+    <span class="section-title">
+      <span data-lang="en">Species-Specific TAD Boundary Gain &amp; Loss</span>
+      <span data-lang="zh">物种特异性TAD边界的获得与丢失</span>
+    </span>
+
+    <p data-lang="en">
+      By liftover-based comparison across 10 mammals, <strong>247 conserved</strong> and <strong>29 human-gained</strong> TAD boundaries were identified. Conserved boundaries show stronger insulation scores than gained boundaries. Gene Ontology analysis reveals:
+    </p>
+    <p data-lang="zh">
+      基于liftover方法在10种哺乳动物间比较，识别出<strong>247个保守</strong>和<strong>29个人类获得</strong>的TAD边界。保守边界显示出比获得边界更强的绝缘分数。基因本体分析揭示：
+    </p>
+
+    <ul style="margin: 10px 0 10px 18px; font-size:13px;">
+      <li data-lang="en"><strong>Conserved TAD boundaries:</strong> metabolic processes, DNA damage response, growth regulation</li>
+      <li data-lang="en"><strong>Human-gained boundaries:</strong> immune system genes (e.g., <em>TRIB1</em> – leukocyte differentiation, <em>GPM6A</em> – neuronal migration, <em>GRM5</em> – synaptic plasticity)</li>
+      <li data-lang="zh"><strong>保守TAD边界：</strong>代谢过程、DNA损伤应答、生长调控</li>
+      <li data-lang="zh"><strong>人类获得边界：</strong>免疫系统基因（如<em>TRIB1</em>–白细胞分化，<em>GPM6A</em>–神经元迁移，<em>GRM5</em>–突触可塑性）</li>
+    </ul>
+
+    <details class="fig-collapse" open>
+      <summary data-lang="en">Figure 5 &#x2014; TAD gain and loss across vertebrates</summary>
+      <summary data-lang="zh">图5 &#x2014; 脊椎动物间TAD边界的获得与丢失</summary>
+      <div class="fig-image-container">
+        <img src="figures/fig5.png" alt="Figure 5">
+        <div class="fig-caption" data-lang="en">
+          <strong>Fig. 5.</strong> TAD gain and loss. (A) Proportions of conserved and gained/lost TAD boundaries across mammalian genomes. (B) Insulation score profiles around conserved vs. gained boundaries. (C,D) GO enrichment for conserved and human-gained TAD boundary genes. (E) Hi-C maps showing human-gained boundary at <em>TRIB1</em> locus. (F) <em>TRIB1</em> expression across 10 mammals.
+        </div>
+        <div class="fig-caption" data-lang="zh">
+          <strong>图5.</strong> TAD边界的获得与丢失。（A）哺乳动物基因组中保守和获得/丢失TAD边界的比例。（B）保守与获得边界周围的绝缘分数谱。（C,D）保守和人类获得TAD边界基因的GO富集分析。（E）<em>TRIB1</em>位点人类获得TAD边界的Hi-C图谱。（F）<em>TRIB1</em>在10种哺乳动物中的表达水平。
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ═══ RESULT 6 ═══ -->
+  <div class="section result-6">
+    <div class="result-number">6</div>
+    <span class="section-title">
+      <span data-lang="en">Transposable Elements Drive Chromatin Organization</span>
+      <span data-lang="zh">转座元件驱动染色质组织</span>
+    </span>
+
+    <p data-lang="en">
+      Transposable elements (TEs) comprise 36.32–47.92% of the 12 vertebrate genomes. Differential enrichment at TAD boundaries is observed: <strong>SINE elements are enriched</strong> at TAD boundaries while <strong>LINE, DNA, and LTR transposons are depleted</strong>. In mammals, SINE proportion positively correlates with intra-TAD contact frequency, while LINE shows a negative correlation.
+    </p>
+    <p data-lang="zh">
+      转座元件（TE）占12种脊椎动物基因组的36.32–47.92%。在TAD边界处观察到差异性富集：<strong>SINE在TAD边界富集</strong>，而<strong>LINE、DNA转座子和LTR则耗竭</strong>。在哺乳动物中，SINE比例与TAD内接触频率正相关，而LINE呈负相关。
+    </p>
+
+    <div class="finding-card">
+      <p data-lang="en">SINEs are consistently enriched in enhancer regions across mammals, whereas LINEs are consistently depleted — suggesting SINE and LINE elements contribute to euchromatin and heterochromatin formation, respectively, throughout vertebrate genome evolution.</p>
+      <p data-lang="zh">SINE在哺乳动物增强子区域中持续富集，而LINE持续耗竭，表明SINE和LINE元件在脊椎动物基因组进化中分别参与常染色质和异染色质的形成。</p>
+    </div>
+
+    <details class="fig-collapse" open>
+      <summary data-lang="en">Figure 6 &#x2014; TE and chromatin architecture in 12 vertebrates</summary>
+      <summary data-lang="zh">图6 &#x2014; 12种脊椎动物中TE与染色质架构</summary>
+      <div class="fig-image-container">
+        <img src="figures/fig6.png" alt="Figure 6">
+        <div class="fig-caption" data-lang="en">
+          <strong>Fig. 6.</strong> TE and chromatin architecture in the 12 vertebrate genomes. (A) Correlation between AB index and TE coverage for 12 species. (B) Correlation between four TE families and chromatin contact frequency. (C) Enrichment of TE types in enhancer vs. non-enhancer regions. (D) TE coverage similarity in enhancer regions across species vs. evolutionary divergence time.
+        </div>
+        <div class="fig-caption" data-lang="zh">
+          <strong>图6.</strong> 12种脊椎动物基因组中TE与染色质架构。（A）12种物种AB指数与TE覆盖率的相关性。（B）四类TE家族与染色质接触频率的相关性。（C）各物种基因组中TE类型在增强子和非增强子区域的富集。（D）物种间增强子区域TE覆盖率相似性与进化分化时间的关系。
+        </div>
+      </div>
+    </details>
+  </div>
+
+</div><!-- /content -->
+</div><!-- /poster -->
+
+<!-- Footer -->
+<div class="footer-outer">
+<div class="footer">
+  <div>
+    <strong data-lang="en">About This Study</strong>
+    <strong data-lang="zh">关于本研究</strong>
+    <p data-lang="en">This work provides Hi-C data for 12 vertebrate species as a comprehensive resource for genome evolution research. Data and code are available in public repositories to support ongoing investigations into 3D genome evolution.</p>
+    <p data-lang="zh">本研究为12种脊椎动物提供Hi-C数据，作为基因组进化研究的综合资源。数据和代码已存入公共数据库，支持3D基因组进化研究。</p>
+  </div>
+  <div>
+    <strong data-lang="en">Data Availability</strong>
+    <strong data-lang="zh">数据可获取性</strong>
+    <p data-lang="en">Hi-C data: <a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA721600" target="_blank">NCBI BioProject PRJNA721600</a><br>
+    RNA-seq data: <a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA721600" target="_blank">NCBI SRA</a></p>
+    <p data-lang="zh">Hi-C数据：<a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA721600" target="_blank">NCBI BioProject PRJNA721600</a><br>
+    RNA-seq数据：<a href="https://www.ncbi.nlm.nih.gov/bioproject/PRJNA721600" target="_blank">NCBI SRA</a></p>
+  </div>
+  <div>
+    <strong data-lang="en">Contact</strong>
+    <strong data-lang="zh">联系方式</strong>
+    <p data-lang="en">Zhihua Zhang: <a href="mailto:zhangzhihua@big.ac.cn">zhangzhihua@big.ac.cn</a><br>
+    Mingzhou Li: <a href="mailto:mingzhou.li@sicau.edu.cn">mingzhou.li@sicau.edu.cn</a><br>
+    Sichuan Agricultural University &amp; CAS</p>
+    <p data-lang="zh">张志华：<a href="mailto:zhangzhihua@big.ac.cn">zhangzhihua@big.ac.cn</a><br>
+    李明洲：<a href="mailto:mingzhou.li@sicau.edu.cn">mingzhou.li@sicau.edu.cn</a><br>
+    四川农业大学 &amp; 中国科学院</p>
+  </div>
+</div>
+</div>
+
+<script>
+// ─── Language Switch ───
+(function(){
+  var btns = document.querySelectorAll('.lang-btn');
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var lang = this.dataset.target;
+      document.querySelectorAll('[data-lang]').forEach(function(el){
+        el.style.display = el.dataset.lang === lang ? '' : 'none';
+      });
+      btns.forEach(function(b){ b.classList.remove('active'); });
+      this.classList.add('active');
+    });
+  });
+  // Default: show EN, hide ZH
+  document.querySelectorAll('[data-lang="zh"]').forEach(function(el){
+    el.style.display = 'none';
+  });
+})();
+
+// ─── Lightbox ───
+(function(){
+  var overlay = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  document.querySelectorAll('.fig-image-container img').forEach(function(img){
+    img.addEventListener('click', function(){
+      lbImg.src = this.src;
+      lbImg.alt = this.alt;
+      overlay.classList.add('active');
+    });
+  });
+  overlay.addEventListener('click', function(){ overlay.classList.remove('active'); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') overlay.classList.remove('active');
+  });
+})();
+</script>
+</body>
+</html>
