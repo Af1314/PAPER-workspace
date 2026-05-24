@@ -1,0 +1,370 @@
+---
+pid: 7348
+cwd: |
+  C:\Users\81899\.cursor
+---
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◆  Which agents do you want to install to?
+│
+│  ── Universal (.agents/skills) ── always included ────────────      
+│    • Amp
+│    • Antigravity
+│    • Cline
+│    • Codex
+│    • Cursor
+│    • Deep Agents
+│    • Dexto
+│    • Firebender
+│    • Gemini CLI
+│    • GitHub Copilot
+│    • Kimi Code CLI
+│    • OpenCode
+│    • Warp
+│
+│  ── Additional agents ─────────────────────────────
+│  Search:  
+│  ↑↓ move, space select, enter confirm
+│
+◇  Which agents do you want to install to?
+│  Amp, Antigravity, Cline, Codex, Cursor, Deep Agents, Dexto, Firebender, Gemini CLI, GitHub Copilot, Kimi Code CLI, OpenCode, Warp, Claude Code, OpenClaw, CodeBuddy
+│
+◇  Installation scope
+│  Global
+│
+◇  Installation method
+│  Symlink (Recommended)
+
+│
+◇  Installation Summary ────────────────────────────────────────╮     
+│                                                               │     
+│                                                               │     
+│  Example Skills                                               │     
+│                                                               │     
+│  ~\.agents\skills\frontend-design                             │     
+│    universal: Amp, Antigravity, Cline, Codex, Cursor +8 more  │     
+│    symlink → Claude Code, OpenClaw, CodeBuddy                 │     
+│                                                               │     
+├───────────────────────────────────────────────────────────────╯     
+│
+◇  Security Risk Assessments ─────────────────────────────────────╮   
+│                                                                 │   
+│                   Gen               Socket            Snyk      │   
+│  frontend-design  Safe              0 alerts          Low Risk  │   
+│                                                                 │   
+│  Details: https://skills.sh/anthropics/skills                   │   
+│                                                                 │   
+├─────────────────────────────────────────────────────────────────╯   
+│
+◇  Proceed with installation?
+│  Yes
+│
+◇  Installation complete
+
+│
+◇  Installed 1 skill ───────────────────────────────────────────╮     
+│                                                               │     
+│                                                               │     
+│  Example Skills                                               │     
+│  ✓ ~\.agents\skills\frontend-design                           │     
+│    universal: Amp, Antigravity, Cline, Codex, Cursor +8 more  │     
+│    symlinked: Claude Code, OpenClaw, CodeBuddy                │     
+│                                                               │     
+├───────────────────────────────────────────────────────────────╯     
+
+│
+└  Done!  Review skills before use; they run with full agent permissions.
+
+
+│
+│  One-time prompt - you won't be asked again if you dismiss.
+│
+◇  Install the find-skills skill? It helps your agent discover and    
+suggest skills.
+│  Yes
+
+│
+◇  Installing find-skills skill...
+
+┌   skills 
+│
+◇  Source: https://github.com/vercel-labs/skills.git
+│
+◇  Found 1 skill
+│
+●  Selected 1 skill: find-skills
+
+│
+◇  Installation Summary ────────────────────────────────────────╮     
+│                                                               │     
+│  ~\.agents\skills\find-skills                                 │     
+│    universal: Amp, Antigravity, Cline, Codex, Cursor +8 more  │     
+│    symlink → Claude Code, OpenClaw, CodeBuddy                 │     
+│                                                               │     
+├───────────────────────────────────────────────────────────────╯     
+│
+◇  Security Risk Assessments ─────────────────────────────────╮       
+│                                                             │       
+│               Gen               Socket            Snyk      │       
+│  find-skills  Safe              0 alerts          Med Risk  │       
+│                                                             │       
+│  Details: https://skills.sh/vercel-labs/skills              │       
+│                                                             │       
+├─────────────────────────────────────────────────────────────╯       
+│
+◇  Installation complete
+
+│
+│                                                               │     
+│    universal: Amp, Antigravity, Cline, Codex, Cursor +8 more  │     
+│    symlinked: Claude Code, OpenClaw, CodeBuddy                │     
+│                                                               │     
+├───────────────────────────────────────────────────────────────╯     
+
+│
+└  Done!  Review skills before use; they run with full agent permissions.
+
+PS C:\Users\81899\.cursor> git status
+PS C:\Users\81899\.cursor> cd workspace/PAPER
+不存在。
+所在位置 行:1 字符: 1
++ cd workspace/PAPER
++ ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\81899\.curso  
+   r\workspace\PAPER:String) [Set-Location], ItemNotFoundException    
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Comm  
+   ands.SetLocationCommand
+ 
+PS C:\Users\81899\.cursor> git status
+fatal: not a git repository (or any of the parent directories): .git  
+PS C:\Users\81899\.cursor> git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   .gitignore
+        new file:   output/Li2022/.gitignore
+        new file:   output/Li2022/create_pptx.js
+        new file:   output/Li2022/figures/fig1.png
+        new file:   output/Li2022/figures/fig2.png
+        new file:   output/Li2022/figures/fig3.png
+        new file:   output/Li2022/figures/fig4.png
+        new file:   output/Li2022/figures/fig5.png
+        new file:   output/Li2022/figures/fig6.png
+        new file:   output/Li2022/package-lock.json
+        new file:   output/Li2022/package.json
+        new file:   output/Li2022/page.html
+        new file:   output/Li2022/page_glass.html
+        new file:   output/Li2022/page_minimal.html
+
+        new file:   output/Li2022/presentation_en.pptx
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)      
+        plans/
+        projects/
+        skills-cursor/
+        skills/
+
+PS C:\Users\81899\.cursor>

@@ -1,0 +1,2 @@
+{"role":"user","message":{"content":[{"type":"text","text":"<user_query>\n你是什么模型\n</user_query>"}]}}
+{"role":"assistant","message":{"content":[{"type":"text","text":"我是 **Composer**，由 Cursor 训练的语言模型，在 Cursor 里作为你的编程助手使用。\n\n[REDACTED]"}]}}

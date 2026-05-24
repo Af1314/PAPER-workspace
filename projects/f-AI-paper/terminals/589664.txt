@@ -1,0 +1,23 @@
+---
+pid: 8344
+cwd: "C:\\Users\\81899\\.cursor"
+command: "taskkill /PID 9448 /F 2>&1; cd \"C:\\Users\\81899\\.cursor\"; $env:GIT_TERMINAL_PROMPT='0'; git push -u origin master 2>&1"
+started_at: 2026-05-24T12:06:30.552Z
+running_for_ms: 40994    
+---
+�ɹ�: ����ֹ PID Ϊ 9448 �Ľ��̡�
+branch 'master' set up to track 'origin/master'.
+git : To https://github.com/Af1314/PAPER-workspace.git
+����λ�� C:\Users\81899\AppData\Local\Temp\ps-script-2fff3bf9-dd0e-4127-87f8-605fa1d9751f.ps1:74 �ַ�: 88
++ ... cursor"; $env:GIT_TERMINAL_PROMPT='0'; git push -u origin master 2>&1
++                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (To https://gith...R-workspace.git:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ * [new branch]      master -> master
+
+---
+exit_code: 0
+elapsed_ms: 44306
+ended_at: 2026-05-24T12:07:14.858Z
+---

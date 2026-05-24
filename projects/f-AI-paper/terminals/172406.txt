@@ -1,0 +1,33 @@
+---
+pid: 9448
+cwd: "C:\\Users\\81899\\.cursor"
+command: "cd \"C:\\Users\\81899\\.cursor\"; git -c user.name=\"Af1314\" -c user.email=\"Af1314@users.noreply.github.com\" commit -m \"Initial commit: Li2022 paper output (web pages, figures, PPT scripts)\"; git push -u origin master"
+started_at: 2026-05-24T12:01:03.584Z
+running_for_ms: 330151   
+---
+[master (root-commit) 80dc8ea] Initial commit: Li2022 paper output (web pages, figures, PPT scripts)
+ 18 files changed, 7181 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 output/Li2022/.gitignore
+ create mode 100644 output/Li2022/create_pptx.js
+ create mode 100644 output/Li2022/figures/fig1.png
+ create mode 100644 output/Li2022/figures/fig2.png
+ create mode 100644 output/Li2022/figures/fig3.png
+ create mode 100644 output/Li2022/figures/fig4.png
+ create mode 100644 output/Li2022/figures/fig5.png
+ create mode 100644 output/Li2022/figures/fig6.png
+ create mode 100644 output/Li2022/package-lock.json
+ create mode 100644 output/Li2022/package.json
+ create mode 100644 output/Li2022/page.html
+ create mode 100644 output/Li2022/page_glass.html
+ create mode 100644 output/Li2022/page_minimal.html
+ create mode 100644 output/Li2022/page_nature.html
+ create mode 100644 output/Li2022/page_neon_lab.html
+ create mode 100644 output/Li2022/presentation_cn.pptx
+ create mode 100644 output/Li2022/presentation_en.pptx
+
+---
+exit_code: 1
+elapsed_ms: 333271
+ended_at: 2026-05-24T12:06:36.855Z
+---
